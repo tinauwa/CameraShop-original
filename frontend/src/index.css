@@ -1,0 +1,362 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+body {
+  @apply bg-slate-50 text-slate-900 font-sans antialiased;
+}
+
+.btn {
+  @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 inline-flex items-center justify-center;
+}
+
+.btn-primary {
+  @apply bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm hover:shadow-md active:scale-[0.98];
+}
+
+.btn-secondary {
+  @apply bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300;
+}
+
+.btn-ghost {
+  @apply text-slate-600 hover:bg-emerald-50 hover:text-emerald-700;
+}
+
+.input {
+  @apply w-full px-3 py-2.5 border border-slate-200 rounded-lg bg-white
+         focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none
+         transition-colors placeholder:text-slate-400;
+}
+
+.card {
+  @apply bg-white rounded-xl border border-slate-200/80 shadow-sm;
+}
+
+.page-header {
+  @apply text-2xl font-bold text-slate-900 tracking-tight;
+}
+
+.page-subtitle {
+  @apply text-slate-500 text-sm mt-1;
+}
+
+.sidebar-link {
+  @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
+         text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition-colors;
+}
+
+.sidebar-link-active {
+  @apply bg-emerald-600 text-white hover:bg-emerald-700 hover:text-white shadow-sm;
+}
+
+.stat-card {
+  @apply bg-white rounded-xl border border-slate-200/80 shadow-sm p-5 flex flex-col;
+}
+
+.badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+}
+
+.badge-success {
+  @apply bg-emerald-100 text-emerald-800;
+}
+
+.badge-warning {
+  @apply bg-amber-100 text-amber-800;
+}
+
+.badge-danger {
+  @apply bg-red-100 text-red-800;
+}
+
+.badge-info {
+  @apply bg-sky-100 text-sky-800;
+}
+
+.badge-neutral {
+  @apply bg-slate-100 text-slate-700;
+}
+
+/* ── Auth pages ─────────────────────────────────────── */
+.auth-card {
+  @apply bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8;
+}
+
+.auth-label {
+  @apply block text-sm font-semibold text-slate-700 mb-1.5;
+}
+
+.auth-input {
+  @apply w-full px-4 py-3 border border-slate-200 rounded-xl bg-white text-slate-900
+         focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-500 outline-none
+         transition-all placeholder:text-slate-400 text-sm;
+}
+
+.auth-input-error {
+  @apply border-red-300 focus:border-red-400 focus:ring-red-500/20;
+}
+
+.auth-input-readonly {
+  @apply bg-slate-50 text-slate-600 cursor-default;
+}
+
+.auth-hint {
+  @apply mt-1.5 text-xs text-slate-500;
+}
+
+.auth-field-error {
+  @apply mt-1.5 text-xs text-red-600 font-medium;
+}
+
+.auth-submit {
+  @apply w-full py-3.5 rounded-xl font-semibold text-sm transition-all duration-200
+         inline-flex items-center justify-center gap-2
+         disabled:opacity-60 disabled:cursor-not-allowed disabled:active:scale-100;
+}
+
+.auth-submit-primary {
+  @apply bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm hover:shadow-md active:scale-[0.98];
+}
+
+.auth-submit-admin {
+  @apply bg-slate-900 text-white hover:bg-slate-800 shadow-sm hover:shadow-md active:scale-[0.98];
+}
+
+.auth-divider {
+  @apply flex items-center gap-3 my-6;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  @apply flex-1 h-px bg-slate-200;
+}
+
+.auth-divider span {
+  @apply text-xs text-slate-400 uppercase tracking-wider font-medium;
+}
+
+/* ── Print report ───────────────────────────────────── */
+.print-only {
+  display: none;
+}
+
+.print-hidden {
+  display: block;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  body {
+    background: white !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Hide app chrome */
+  aside,
+  header,
+  .print-hidden,
+  .no-print {
+    display: none !important;
+  }
+
+  .lg\:pl-64 {
+    padding-left: 0 !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-report-document {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 10pt;
+    color: #0f172a;
+    line-height: 1.45;
+    max-width: 100%;
+  }
+
+  .print-report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6mm;
+  }
+
+  .print-report-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .print-report-logo {
+    width: 44px;
+    height: 44px;
+    background: #059669;
+    color: white;
+    font-weight: 800;
+    font-size: 14pt;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+  }
+
+  .print-report-company {
+    font-size: 16pt;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin: 0;
+    color: #0f172a;
+  }
+
+  .print-report-tagline {
+    font-size: 8pt;
+    color: #64748b;
+    margin: 2px 0 0;
+  }
+
+  .print-report-meta {
+    text-align: right;
+    font-size: 8.5pt;
+    color: #475569;
+    line-height: 1.6;
+  }
+
+  .print-report-doc-type {
+    font-weight: 700;
+    font-size: 10pt;
+    color: #059669;
+    margin-bottom: 2px;
+  }
+
+  .print-report-divider {
+    height: 3px;
+    background: linear-gradient(to right, #059669, #34d399, #059669);
+    margin-bottom: 6mm;
+    border-radius: 2px;
+  }
+
+  .print-section {
+    margin-bottom: 6mm;
+    break-inside: avoid;
+  }
+
+  .print-section-title {
+    font-size: 9pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #059669;
+    border-bottom: 1.5px solid #d1fae5;
+    padding-bottom: 3px;
+    margin: 0 0 4mm;
+  }
+
+  .print-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3mm;
+  }
+
+  .print-kpi-card {
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #059669;
+    padding: 3mm 4mm;
+    border-radius: 4px;
+    background: #f8fafc;
+  }
+
+  .print-kpi-label {
+    display: block;
+    font-size: 7.5pt;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1mm;
+  }
+
+  .print-kpi-value {
+    display: block;
+    font-size: 13pt;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .print-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+    margin-bottom: 2mm;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+  }
+
+  .print-table thead tr {
+    background: #059669;
+    color: white;
+  }
+
+  .print-table th {
+    padding: 2.5mm 3mm;
+    text-align: left;
+    font-weight: 600;
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .print-table td {
+    padding: 2mm 3mm;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+
+  .print-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
+  .print-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .print-empty {
+    text-align: center;
+    color: #94a3b8;
+    font-style: italic;
+    padding: 4mm !important;
+  }
+
+  .print-report-footer {
+    margin-top: 8mm;
+    padding-top: 4mm;
+    border-top: 2px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5pt;
+    color: #64748b;
+  }
+
+  .print-footer-bold {
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 1px;
+  }
+
+  .print-footer-right {
+    text-align: right;
+  }
+}
